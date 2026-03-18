@@ -1,0 +1,16 @@
+<div class="px-6 py-4 border-b border-slate-50 flex items-start justify-between last:border-0 hover:bg-slate-50 transition-colors">
+    <div class="flex-1">
+        <h3 class="font-semibold text-slate-900">{{ entry.title }}</h3>
+        {% if entry.description %}
+        <p class="text-sm text-slate-500 mt-1">{{ entry.description }}</p>
+        {% endif %}
+        <p class="text-xs text-slate-400 mt-2">
+            {% if entry.added_by %}
+                Ajouté par Dr. {{ entry.added_by.last_name|default:entry.added_by.username }}
+            {% else %}
+                Ajouté par un médecin
+            {% endif %}
+        </p>
+    </div>
+    <span class="text-xs text-slate-400 ml-4 whitespace-nowrap mt-1">{{ entry.created_at|date:"d M Y" }}</span>
+</div>

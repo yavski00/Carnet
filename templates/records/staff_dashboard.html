@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Espace Médecin - Carnet{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden text-center py-16 px-4">
+    <div class="mx-auto w-24 h-24 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-6">
+        <svg class="h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+        </svg>
+    </div>
+
+    <h2 class="text-3xl font-bold text-slate-900 mb-4">Espace Praticien</h2>
+    <p class="text-lg text-slate-600 max-w-xl mx-auto mb-4">
+        Bienvenue dans votre espace Carnet. Pour consulter ou mettre à jour le dossier médical d'un patient, veuillez
+        scanner son code QR.
+    </p>
+
+    <!-- Helper for network connection -->
+
+
+    <div class="inline-flex flex-col space-y-6">
+        <a href="{% url 'records:qr_scanner' %}"
+            class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-2xl text-white bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all transform hover:-translate-y-1">
+            <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 4v1m6 11h2m-6 0h-2v4m0-11v-3m6 0h-3m-3 3h3m7 10v3m-3-3h3m-10-10V4m0 10h-2m4 0h2m-4 6h2m0 0v-2m-2 2v-2">
+                </path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"></path>
+            </svg>
+            Démarrer le Scan Patient
+        </a>
+
+        <div class="flex flex-col items-center">
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-widest mb-3">Système de scan actif</p>
+            <div class="flex space-x-2 justify-center">
+                <div class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></div>
+                <div class="w-2 h-2 rounded-full bg-blue-400 animate-pulse" style="animation-delay: 0.2s;"></div>
+                <div class="w-2 h-2 rounded-full bg-blue-400 animate-pulse" style="animation-delay: 0.4s;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
