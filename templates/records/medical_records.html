@@ -11,94 +11,37 @@
             <h1 class="text-3xl font-extrabold text-slate-900">Mon Dossier Médical</h1>
             <p class="text-slate-500 mt-1">Toutes vos informations médicales enregistrées</p>
         </div>
-        <a href="{% url 'records:dashboard' %}"
-            class="inline-flex items-center text-sm text-slate-500 hover:text-blue-600 transition-colors font-medium">
-            <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-            </svg>
-            Retour
-        </a>
+        {% url 'records:dashboard' as dashboard_url %}
+        {% include "partials/_back_link.html" with url=dashboard_url label="Retour" %}
     </div>
 
     <!-- Summary Cards -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-red-50 border border-red-100 rounded-2xl p-5 text-center">
-            <p class="text-3xl font-extrabold text-red-600">{{ diseases.count }}</p>
-            <p class="text-sm font-medium text-red-500 mt-1">Maladies</p>
+        {% for group in entry_groups %}
+        <div class="{{ group.summary_class }} border rounded-2xl p-5 text-center">
+            <p class="text-3xl font-extrabold {{ group.summary_count_class }}">{{ group.entries.count }}</p>
+            <p class="text-sm font-medium {{ group.summary_label_class }} mt-1">{{ group.plural }}</p>
         </div>
-        <div class="bg-orange-50 border border-orange-100 rounded-2xl p-5 text-center">
-            <p class="text-3xl font-extrabold text-orange-600">{{ allergies.count }}</p>
-            <p class="text-sm font-medium text-orange-500 mt-1">Allergies</p>
-        </div>
-        <div class="bg-green-50 border border-green-100 rounded-2xl p-5 text-center">
-            <p class="text-3xl font-extrabold text-green-600">{{ vaccines.count }}</p>
-            <p class="text-sm font-medium text-green-500 mt-1">Vaccins</p>
-        </div>
-        <div class="bg-purple-50 border border-purple-100 rounded-2xl p-5 text-center">
-            <p class="text-3xl font-extrabold text-purple-600">{{ antecedents.count }}</p>
-            <p class="text-sm font-medium text-purple-500 mt-1">Antécédents</p>
-        </div>
+        {% endfor %}
     </div>
 
     <!-- Entries by category -->
-    {% for category, label, color_class, icon_path in category_list %}{% endfor %}
-
-    {% if diseases %}
+    {% for group in entry_groups %}
+    {% if group.entries %}
     <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center">
-            <span class="w-3 h-3 rounded-full bg-red-500 mr-3"></span>
-            <h2 class="font-bold text-slate-900">Maladies</h2>
+            <span class="w-3 h-3 rounded-full {{ group.dot_class }} mr-3"></span>
+            <h2 class="font-bold text-slate-900">{{ group.plural }}</h2>
         </div>
-        {% for entry in diseases %}
+        {% for entry in group.entries %}
         {% include "records/_entry_row.html" %}
         {% endfor %}
     </div>
     {% endif %}
-
-    {% if allergies %}
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center">
-            <span class="w-3 h-3 rounded-full bg-orange-500 mr-3"></span>
-            <h2 class="font-bold text-slate-900">Allergies</h2>
-        </div>
-        {% for entry in allergies %}
-        {% include "records/_entry_row.html" %}
-        {% endfor %}
-    </div>
-    {% endif %}
-
-    {% if vaccines %}
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center">
-            <span class="w-3 h-3 rounded-full bg-green-500 mr-3"></span>
-            <h2 class="font-bold text-slate-900">Vaccins</h2>
-        </div>
-        {% for entry in vaccines %}
-        {% include "records/_entry_row.html" %}
-        {% endfor %}
-    </div>
-    {% endif %}
-
-    {% if antecedents %}
-    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center">
-            <span class="w-3 h-3 rounded-full bg-purple-500 mr-3"></span>
-            <h2 class="font-bold text-slate-900">Antécédents</h2>
-        </div>
-        {% for entry in antecedents %}
-        {% include "records/_entry_row.html" %}
-        {% endfor %}
-    </div>
-    {% endif %}
+    {% endfor %}
 
     {% if not entries %}
-    <div class="bg-slate-50 rounded-2xl border-2 border-dashed border-slate-300 p-16 text-center">
-        <svg class="mx-auto h-12 w-12 text-slate-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-        </svg>
-        <h3 class="font-semibold text-slate-600">Dossier vide</h3>
-        <p class="text-slate-400 text-sm mt-1">Votre médecin n'a pas encore ajouté d'informations.</p>
-    </div>
+    {% include "partials/_empty_state.html" with icon="document" title="Dossier vide" subtitle="Votre médecin n'a pas encore ajouté d'informations." %}
     {% endif %}
 </div>
 {% endblock %}

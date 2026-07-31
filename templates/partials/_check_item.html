@@ -1,0 +1,6 @@
+{% comment %}List item prefixed with a check icon. Usage:
+{% include "partials/_check_item.html" with icon_color="text-blue-500" text="..." %}{% endcomment %}
+<li class="flex items-start gap-3">
+    {% include "partials/_icon.html" with name="check-circle" class="w-5 h-5 mt-0.5 flex-shrink-0 "|add:icon_color %}
+    {{ text }}
+</li>
