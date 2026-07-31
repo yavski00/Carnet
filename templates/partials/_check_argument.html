@@ -1,0 +1,6 @@
+{% comment %}Inline selling point with a green check. Usage:
+{% include "partials/_check_argument.html" with text="Inscription gratuite" %}{% endcomment %}
+<span class="flex items-center gap-1.5">
+    {% include "partials/_icon.html" with name="check-circle" class="w-4 h-4 text-green-500" %}
+    {{ text }}
+</span>

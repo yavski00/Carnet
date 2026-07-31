@@ -1,0 +1,8 @@
+{% comment %}Empty state panel. Usage:
+{% include "partials/_empty_state.html" with icon="document" title="Dossier vide" subtitle="..." %}
+Optional: wrapper_class, icon_class, title_class, subtitle_class.{% endcomment %}
+<div class="{{ wrapper_class|default:'bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-16 text-center' }}">
+    {% include "partials/_icon.html" with name=icon class=icon_class|default:"mx-auto h-12 w-12 text-slate-300 mb-4" %}
+    <h3 class="{{ title_class|default:'font-semibold text-slate-600' }}">{{ title }}</h3>
+    <p class="{{ subtitle_class|default:'text-slate-400 text-sm mt-1' }}">{{ subtitle }}</p>
+</div>

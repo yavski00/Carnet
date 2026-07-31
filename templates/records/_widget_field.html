@@ -1,0 +1,11 @@
+{% comment %}Label + widget + errors for a form field styled by its widget. Usage:
+{% include "records/_widget_field.html" with field=form.title label="Titre" optional=True %}{% endcomment %}
+<div>
+    <label for="{{ field.id_for_label }}" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+        {{ label|default:field.label }}{% if optional %} <span class="text-slate-400 normal-case font-normal">(optionnel)</span>{% endif %}
+    </label>
+    {{ field }}
+    {% for error in field.errors %}
+    <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+    {% endfor %}
+</div>

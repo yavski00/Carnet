@@ -1,0 +1,3 @@
+{% comment %}Doctor who added an entry, with a fallback. Usage:
+{% include "records/_added_by.html" with entry=entry fallback="Un médecin" %}{% endcomment %}
+{% if entry.added_by %}Dr. {{ entry.added_by.get_full_name|default:entry.added_by.username }}{% else %}{{ fallback|default:"Un médecin" }}{% endif %}

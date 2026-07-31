@@ -1,0 +1,15 @@
+{% comment %}Django messages list. Usage: {% include "partials/_messages.html" %}{% endcomment %}
+{% if messages %}
+<div class="space-y-2">
+    {% for message in messages %}
+    <div class="px-4 py-3 rounded-lg flex items-center shadow-sm {% if message.tags == 'error' %}bg-red-50 border border-red-200 text-red-700{% elif message.tags == 'success' %}bg-green-50 border border-green-200 text-green-700{% else %}bg-blue-50 border border-blue-200 text-blue-700{% endif %}">
+        {% if message.tags == 'error' %}
+        {% include "partials/_icon.html" with name="warning" class="w-5 h-5 mr-3 flex-shrink-0" %}
+        {% else %}
+        {% include "partials/_icon.html" with name="check-circle" class="w-5 h-5 mr-3 flex-shrink-0" %}
+        {% endif %}
+        <span class="text-sm font-medium">{{ message }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

@@ -5,11 +5,7 @@
         <p class="text-sm text-slate-500 mt-1">{{ entry.description }}</p>
         {% endif %}
         <p class="text-xs text-slate-400 mt-2">
-            {% if entry.added_by %}
-                Ajouté par Dr. {{ entry.added_by.last_name|default:entry.added_by.username }}
-            {% else %}
-                Ajouté par un médecin
-            {% endif %}
+            Ajouté par {% include "records/_added_by.html" with entry=entry fallback="un médecin" %}
         </p>
     </div>
     <span class="text-xs text-slate-400 ml-4 whitespace-nowrap mt-1">{{ entry.created_at|date:"d M Y" }}</span>

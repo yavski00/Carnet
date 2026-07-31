@@ -1,0 +1,13 @@
+{% comment %}Coloured badge for an entry's type. Usage:
+{% include "records/_entry_type_badge.html" with entry=entry variant="table" %}
+variant "card" (default) or "table" (adds the type icon).{% endcomment %}
+{% load records_extras %}
+{% with meta=entry.entry_type|entry_type_meta %}
+{% if variant == 'table' %}
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold {{ meta.table_badge_class }}">
+    {{ meta.icon }} {{ meta.label }}
+</span>
+{% else %}
+<span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-medium {{ meta.card_badge_class }}">{{ meta.label }}</span>
+{% endif %}
+{% endwith %}

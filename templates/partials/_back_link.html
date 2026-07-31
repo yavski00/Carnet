@@ -1,0 +1,8 @@
+{% comment %}Back link with a left arrow. Usage:
+{% include "partials/_back_link.html" with url=... label="Retour" %}
+Optional: link_class.{% endcomment %}
+<a href="{{ url }}"
+    class="{{ link_class|default:'inline-flex items-center text-sm font-medium text-slate-500 hover:text-blue-600 transition-colors' }}">
+    {% include "partials/_icon.html" with name="arrow-left" class="w-4 h-4 mr-1.5" %}
+    {{ label }}
+</a>

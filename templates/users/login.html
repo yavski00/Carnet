@@ -21,61 +21,16 @@
         <form class="mt-8 space-y-5" action="" method="POST">
             {% csrf_token %}
 
-            {% if messages %}
-            {% for message in messages %}
-            <div class="rounded-lg p-4 {% if message.tags == 'success' %}bg-green-50 text-green-700 border border-green-200{% else %}bg-blue-50 text-blue-700 border border-blue-200{% endif %}">
-                <p class="text-sm font-medium">{{ message }}</p>
-            </div>
-            {% endfor %}
-            {% endif %}
+            {% include "partials/_messages.html" %}
 
-            {% if form.non_field_errors %}
-            <div class="rounded-lg bg-red-50 p-4 border border-red-200">
-                {% for error in form.non_field_errors %}
-                <p class="text-sm font-medium text-red-700">{{ error }}</p>
-                {% endfor %}
-            </div>
-            {% endif %}
+            {% include "partials/_form_errors.html" with form=form %}
 
-            <div>
-                <label for="{{ form.username.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">
-                    Nom d'utilisateur
-                </label>
-                <input
-                    id="{{ form.username.id_for_label }}"
-                    name="{{ form.username.html_name }}"
-                    type="text"
-                    autocomplete="username"
-                    required
-                    class="appearance-none block w-full px-3 py-2 border {% if form.username.errors %}border-red-400 bg-red-50{% else %}border-slate-300{% endif %} rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                    placeholder="Nom d'utilisateur">
-                {% for error in form.username.errors %}
-                <p class="mt-1 text-xs text-red-600">{{ error }}</p>
-                {% endfor %}
-            </div>
+            {% include "partials/_form_field.html" with field=form.username label="Nom d'utilisateur" type="text" autocomplete="username" placeholder="Nom d'utilisateur" %}
 
-            <div>
-                <label for="{{ form.password.id_for_label }}" class="block text-sm font-medium text-slate-700 mb-1">
-                    Mot de passe
-                </label>
-                <input
-                    id="{{ form.password.id_for_label }}"
-                    name="{{ form.password.html_name }}"
-                    type="password"
-                    autocomplete="current-password"
-                    required
-                    class="appearance-none block w-full px-3 py-2 border {% if form.password.errors %}border-red-400 bg-red-50{% else %}border-slate-300{% endif %} rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                    placeholder="Mot de passe">
-                {% for error in form.password.errors %}
-                <p class="mt-1 text-xs text-red-600">{{ error }}</p>
-                {% endfor %}
-            </div>
+            {% include "partials/_form_field.html" with field=form.password label="Mot de passe" type="password" autocomplete="current-password" placeholder="Mot de passe" %}
 
             <div class="pt-2">
-                <button type="submit"
-                    class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors shadow-lg shadow-blue-500/30">
-                    Se connecter
-                </button>
+                {% include "partials/_submit_button.html" with label="Se connecter" %}
             </div>
         </form>
     </div>
