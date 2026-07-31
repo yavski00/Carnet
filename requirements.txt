@@ -1,1 +1,5 @@
-
+Django==5.2.16
+django-tailwind==4.2.0
+qrcode==8.2
+pillow==11.3.0
+django-extensions==4.1
