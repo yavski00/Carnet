@@ -101,6 +101,39 @@ STATIC_URL = 'static/'
 TAILWIND_APP_NAME = 'theme'
 
 
+# Logging
+# Surface application errors on the console instead of letting them vanish
+# silently. Application loggers propagate to the root handler.
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '{asctime} {levelname} {name}: {message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+            'formatter': 'verbose',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+    },
+}
+
+
 # Custom User Model
 
 LOGIN_REDIRECT_URL = 'records:dashboard'

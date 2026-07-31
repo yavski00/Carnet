@@ -15,7 +15,13 @@
         <!-- QR Code -->
         <div class="p-10 flex flex-col items-center">
             <div class="bg-white p-4 rounded-2xl border-2 border-slate-100 shadow-inner">
+                {% if qr_image %}
                 <img src="{{ qr_image }}" alt="Votre Code QR Personnel" class="w-64 h-64 object-contain">
+                {% else %}
+                <div class="w-64 h-64 flex items-center justify-center text-center text-sm text-slate-400 p-4">
+                    Le QR code n'a pas pu être généré. Veuillez réessayer plus tard.
+                </div>
+                {% endif %}
             </div>
 
             <div class="mt-6 w-full">
