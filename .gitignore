@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local database (may contain personal health data)
+*.sqlite3
+
+# Secrets and local config
+.env
+*.pem
+*.key
+cert.crt
+
+# Static/build artifacts
+staticfiles/
+node_modules/
+theme/static/css/dist/
